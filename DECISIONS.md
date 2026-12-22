@@ -5,7 +5,7 @@ Why the map looks and works like this. Also useful as teaching material for a de
 ## The person and the problem
 - **First user:** an older person who has to go out on a hot day.
 - **Second user:** everybody else who walks in the city: to the shops, the park, the university, the gym, a friend, or just for a walk or a run. Often to several places in one trip.
-- **The walk that started it:** ul. Wojska Polskiego, a long way without trees or buildings that give shade. The model agrees: in late June, the 1 km drawn with this name is in the sun for 87% of the time between 12:00 and 15:00.
+- **The walk that started it:** ul. Wojska Polskiego, a long way without trees or buildings that give shade. The model agrees for the open part at the junction with Niestachowska: in late June, its pavements are in the sun for 92% of the time between 12:00 and 15:00. For all pavements with this street name it is 79%; the eastern part has more shade (62-71%).
 - **The hard question:** "I know my routes. Why would I use this?" Answer: you know the route, but not the shade. Shade moves. On Wierzbięcice at 15:00 in late June the west pavement is 28% in the sun and the east pavement 85%.
 
 ## Decisions

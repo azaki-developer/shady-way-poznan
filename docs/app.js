@@ -76,7 +76,7 @@ function all(newTrip) { markers(); rows(); nearList(); return go(newTrip); }
 async function choose(i, p, keep) {
   p.stay = S.pts[i]?.stay || 0; S.pts[i] = p; S.near = null; S.msg = ''; next(); markers(); rows();
   if (!p.place && !p.here) { p.street ||= await ask('street', p.ll); if (S.pts[i] !== p) return; const inp = $(`#p${i}`); if (inp && document.activeElement !== inp) inp.value = nameOf(p); }
-  nearList(); await go(true); if (!keep) fit();
+  nearList(); await go(true); if (!keep && (S.res || p.place || p.here)) fit();   // after the first tap the map stays still, so the next place is still in view
 }
 $('#add').onclick = () => { S.pts.push(null); S.active = S.pts.length - 1; rows(); go(true); };
 $('#swap').onclick = () => { S.pts.reverse(); S.near = null; all(true); };

@@ -1,0 +1,8 @@
+Copyright (c) 2026 Abdurrahman Zaki. All rights reserved.
+
+You are welcome to read this code and to use the website. To copy, change or reuse the code, please ask first.
+
+Not covered by this notice:
+- docs/data (path network, street names, places, benches): from OpenStreetMap, © OpenStreetMap contributors, Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/
+- docs/lib/maplibre-gl.*: MapLibre GL JS, see docs/lib/maplibre-LICENSE.txt
+- docs/lib/barlow*: Barlow font, SIL Open Font License, see docs/lib/barlow-LICENSE.txt

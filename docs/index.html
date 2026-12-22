@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shady Way Poznań</title>
+<meta name="description" content="Find the walk with the most shade in Poznań. Znajdź w Poznaniu trasę, na której jest najwięcej cienia.">
+<meta property="og:type" content="website"><meta property="og:title" content="Shady Way Poznań"><meta property="og:description" content="Tap where you start and where you go. See the walk with the most shade."><meta property="og:image" content="https://azaki-developer.github.io/shady-way-poznan/preview.jpg"><meta property="og:url" content="https://azaki-developer.github.io/shady-way-poznan/"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="side">
+  <header><div><h1 data-t="title"></h1><p data-t="lead"></p></div><div id="lang" role="group" aria-label="Language / Język"><button data-l="en" lang="en" aria-label="English">EN</button><button data-l="pl" lang="pl" aria-label="Polski">PL</button></div></header>
+  <div class="seg" id="mode"><label><input type="radio" name="mode" value="trip" checked><span data-t="modeTrip"></span></label><label><input type="radio" name="mode" value="round"><span data-t="modeRound"></span></label></div>
+  <form id="trip" autocomplete="off" onsubmit="return false">
+    <div id="stops"></div>
+    <div id="more"><button type="button" id="add"><b aria-hidden="true">+</b><span data-t="add"></span></button><button type="button" id="swap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15m0 0-4-4m4 4 4-4M16 20V5m0 0-4 4m4-4 4 4"/></svg><span data-t="swap"></span></button></div>
+    <label class="chk" id="backL"><input type="checkbox" id="back"><span data-t="back"></span></label>
+    <fieldset id="goalF" hidden><legend data-t="goal"></legend><div class="seg" id="goal"><label><input type="radio" name="g" value="20"><span>20 min</span></label><label><input type="radio" name="g" value="30" checked><span>30 min</span></label><label><input type="radio" name="g" value="45"><span>45 min</span></label><label><input type="radio" name="g" value="60"><span>60 min</span></label></div></fieldset>
+  </form>
+  <p id="msg" role="status"></p>
+  <section id="ex"><h2 data-t="try"></h2><ul></ul></section>
+  <section id="res" hidden aria-live="polite">
+    <p id="win"></p>
+    <div class="walk"><h3><i class="k shade"></i><span data-t="shade"></span></h3><p id="shN"></p><div id="shS" class="strip"></div></div>
+    <div class="walk"><h3><i class="k short"></i><span data-t="short"></span></h3><p id="soN"></p><div id="soS" class="strip"></div></div>
+    <p class="leg"><i class="sun"></i><span data-t="legSun"></span><i class="shd"></i><span data-t="legShade"></span></p>
+    <ol id="plan"></ol><button id="other" class="line" data-t="other"></button><p id="via"></p><p id="rest"></p>
+  </section>
+  <section id="opt" hidden>
+    <fieldset id="extraF"><legend data-t="extra"></legend><div class="seg" id="extra"><label><input type="radio" name="x" value="0"><span data-t="none"></span></label><label><input type="radio" name="x" value="2" checked><span>2 min</span></label><label><input type="radio" name="x" value="5"><span>5 min</span></label><label><input type="radio" name="x" value="10"><span>10 min</span></label></div></fieldset>
+    <div class="two"><fieldset><legend data-t="pace"></legend><div class="seg" id="pace"><label><input type="radio" name="p" value="50"><span data-t="slow"></span></label><label><input type="radio" name="p" value="75" checked><span data-t="normal"></span></label><label><input type="radio" name="p" value="133"><span data-t="jog"></span></label></div></fieldset>
+    <label class="chk"><input type="checkbox" id="steps"><span data-t="steps"></span></label></div>
+  </section>
+  <section id="day" hidden><h2 data-t="day"></h2><p id="tip"></p><div id="bars" role="group"></div><p class="sm" data-t="dayUse"></p></section>
+  <section id="near"><button data-near="seats" class="line" data-t="benchB"></button><button data-near="parks" class="line" data-t="cool"></button><div id="cool" aria-live="polite"></div></section>
+  <footer><button id="share" class="link" hidden data-t="share"></button><button id="aboutb" class="link" data-t="about"></button></footer>
+</main>
+<div id="wrap"><div id="map"></div>
+  <div id="clock"><button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="a" d="M7 4v16l13-8z"/><path class="b" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button><output id="now" for="t">15:00</output><div><label for="t" data-t="time"></label><input type="range" id="t" min="420" max="1200" step="30" value="900"></div><select id="month"></select></div>
+  <p id="hint"></p>
+  <p id="load" role="status"></p>
+</div>
+<dialog id="about"><div tabindex="-1"></div><button data-t="close"></button></dialog>
+<script src="lib/maplibre-gl.js"></script>
+<script type="module" src="app.js"></script>
+</body></html>
